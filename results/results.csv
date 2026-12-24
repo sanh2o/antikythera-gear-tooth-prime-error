@@ -1,0 +1,5 @@
+cycle,num,den,error_ppm
+metonic,235,19,12.54
+sidereal,254,19,11.60
+saros,223,18.0298,11.83
+exeligmos,669,54.0894,11.83

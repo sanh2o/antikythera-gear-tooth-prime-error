@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Antikythera Gear-Ratio Precision</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #371</div>
+  <h1>How Antikythera Gear-Ratio Precision is computed</h1>
+  <p class="thesis">Exact rational-number comparison of Antikythera bronze gear tooth counts against modern NASA/JPL lunar cycles.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">Error_ppm = |(num/den − true) / true| × 10⁶ &nbsp;|&nbsp; Drift_d = |(235+e)/19 − 12.368266| · yrs · 29.53</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>Freeth et al. (2006), Nature / NASA:</strong> CT-reconstructed Antikythera tooth counts (235, 254, 223).</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Theoretical tooth math omits backlash, wear, and uneven triangular tooth spacing.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "254 / 19 Bronze Gears", brandSub: "Ancient Mechanical Ephemeris", repo: "https://github.com/sanh2o/antikythera-gear-tooth-prime-error", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>

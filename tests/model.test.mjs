@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ratioErrorPpm, driftDays } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('4 Antikythera cycles listed', () => assert.equal(data.cycles.length, 4));
+test('Metonic 235/19 error < 15 ppm', () => assert.ok(ratioErrorPpm(235, 19, 12.368266) < 15));
+test('Sidereal 254/19 error < 15 ppm', () => assert.ok(ratioErrorPpm(254, 19, 13.368266) < 15));
+test('exact ratio gives 0 ppm error', () => assert.equal(ratioErrorPpm(100, 10, 10), 0));
+test('zero teeth error drifts < 0.5 day in 100 yrs', () => assert.ok(driftDays(100, 0) < 0.5));
+test('1 tooth off drifts > 150 days in 100 yrs', () => assert.ok(driftDays(100, 1) > 150));
+test('2 teeth off roughly doubles 1 tooth drift', () => assert.ok(Math.abs(driftDays(100, 2) / driftDays(100, 1) - 2) < 0.01));
+test('drift scales linearly with years', () => assert.ok(Math.abs(driftDays(200, 1) / driftDays(100, 1) - 2) < 1e-9));
+test('Saros 223/18.0298 error < 15 ppm', () => assert.ok(ratioErrorPpm(223, 18.0298, 12.368266) < 15));
+test('negative tooth error equals positive drift magnitude', () => assert.ok(Math.abs(driftDays(100, -1) - driftDays(100, 1)) < 1.0));
+test('254 - 235 equals exact 19', () => assert.equal(data.cycles[1].num - data.cycles[0].num, 19));
+test('all num and den positive', () => data.cycles.forEach(c => assert.ok(c.num > 0 && c.den > 0)));

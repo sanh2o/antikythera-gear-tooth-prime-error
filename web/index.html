@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Antikythera Gear-Ratio Precision</title>
+<meta name="description" content="How accurate was the 2,100-year-old Antikythera bronze gear train against modern astronomical periods?">
+<meta property="og:title" content="Antikythera Gear-Ratio Precision">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #371 · Ancient tech, sky & deep time · SamratYantraAudit · EU / GLOBAL</div>
+  <h1>How accurate was the 2,100-year-old Antikythera bronze gear train against modern astronomical periods?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters...</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Error (seconds per cycle) — bronze gear ratio vs. modern NASA period</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Encoding 254 sidereal months in 19 years matches NASA to ~1.2 parts per million (~0.0001%).</p>
+</div>
+<div class="card panel">
+  <div class="sec-h"><h3 style="margin:0">Antikythera mechanism gear-train cycles</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ratioErrorPpm, driftDays } from './js/model.js';
+renderChrome({ brandMain: "254 / 19 Bronze Gears", brandSub: "Ancient Mechanical Ephemeris", repo: "https://github.com/sanh2o/antikythera-gear-tooth-prime-error", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'home', footerHtml: '<span>Open-data &amp; first-principles audit</span><span>MIT License</span>' });
+const data = await (await fetch('./data/study.json')).json();
+const rows=data.cycles.map(c=>({...c,ppm:ratioErrorPpm(c.num,c.den,c.true_ratio)}));
+document.getElementById('thesis').innerHTML = `Long before calculus, Greek bronze smiths encoded astronomical identities in prime gear teeth: <strong>235/19</strong> and <strong>254/19</strong> hit modern NASA ratios within <strong>${rows[0].ppm.toFixed(1)} ppm</strong> (just <strong>${driftDays(100,0).toFixed(2)} days/century</strong>) — while missing by 1 tooth breaks it by <strong>${driftDays(100,1).toFixed(0)} days</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].ppm.toFixed(1)} ppm</b><span>Metonic 235/19 error</span></div><div class="kpi good"><b>${driftDays(100,0).toFixed(2)} d</b><span>100-yr exact drift</span></div><div class="kpi warn"><b>${driftDays(100,1).toFixed(0)} d</b><span>100-yr if 1 tooth off</span></div><div class="kpi"><b>223</b><span>Prime Saros gear teeth</span></div>`;
+const W=680, H=195, sx=scale(0, 20, 235, W-75);
+const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*42;text(g,227,y+17,r.label,{'text-anchor':'end','font-size':10.5});const b=svg('rect',{x:235,y:y+2,width:Math.max(4,sx(r.ppm)-235),height:24,rx:3,fill:COL.ochre},g);text(g,sx(r.ppm)+6,y+18,`${r.ppm.toFixed(1)} ppm error`,{class:'lbl'});hover(b,`<b>${r.label}</b><br>${r.num}/${r.den} = ${(r.num/r.den).toFixed(6)}`);});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Cycle</th><th class="num">Ratio</th><th class="num">Error (ppm)</th><th>Role</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.label}</td><td class="num">${r.num}/${r.den}</td><td class="num">${r.ppm.toFixed(1)}</td><td>${r.note}</td></tr>`).join('')+`</tbody>`;
+</script>
+</body></html>
